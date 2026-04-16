@@ -1,0 +1,18 @@
+<p style="color: green"><%= notice %></p>
+
+<%= Ruby::Box.current.inspect %>
+
+<% content_for :title, "Posts" %>
+
+<h1>Posts</h1>
+
+<div id="posts">
+  <% @posts.each do |post| %>
+    <%= render post %>
+    <p>
+      <%= link_to "Show this post", b_post_path(post) %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New post", new_b_post_path %>
